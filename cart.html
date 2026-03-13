@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your InRL shopping cart — review items and checkout securely.">
+  <title>Cart — InRL</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .cart-page-wrap { padding-top: var(--nav-h); }
+
+    /* Free shipping progress bar */
+    .free-ship-bar {
+      background: var(--dark-2);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--r-lg);
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+    .free-ship-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .free-ship-label span:first-child { color: var(--gray-light); }
+    .free-ship-label span:last-child  { color: var(--green); font-weight: 700; font-family: var(--font-mono); }
+    .free-ship-track {
+      height: 6px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .free-ship-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--blue));
+      border-radius: 3px;
+      transition: width 0.6s var(--ease);
+    }
+
+    /* Recently viewed */
+    .recently-viewed {
+      margin-top: 80px;
+      padding-top: 60px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    /* Trust signals */
+    .trust-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+      background: var(--dark-2);
+      border-radius: var(--r-lg);
+      border: 1px solid rgba(255,255,255,0.06);
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--gray-light);
+      font-family: var(--font-mono);
+      letter-spacing: 0.06em;
+    }
+    .trust-item-icon { font-size: 18px; }
+
+    /* Checkout steps */
+    .checkout-steps {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .step-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray-mid);
+    }
+    .step.active .step-num { background: var(--green); border-color: var(--green); color: var(--black); }
+    .step.active span:last-child { color: var(--white); }
+    .step > span:last-child { color: var(--gray-mid); }
+    .step-sep { width: 24px; height: 1px; background: rgba(255,255,255,0.12); flex-shrink: 0; }
+
+    /* Restock suggestion */
+    .restock-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(255,229,0,0.08);
+      border: 1px solid rgba(255,229,0,0.2);
+      border-radius: var(--r-lg);
+      margin-bottom: 24px;
+      font-size: 13px;
+    }
+    .restock-banner span:first-child { font-size: 20px; flex-shrink: 0; }
+
+    /* Inline notification bar */
+    .info-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+    .info-bar.green { background: rgba(0,255,87,0.08); border: 1px solid rgba(0,255,87,0.2); color: var(--green); }
+    .info-bar.blue  { background: rgba(0,170,255,0.08); border: 1px solid rgba(0,170,255,0.2); color: var(--blue); }
+  </style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="page-loader"><div class="page-loader-logo">[InRL]</div></div>
+
+<!-- NAVIGATION -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner container">
+    <a href="index.html" class="nav-logo" aria-label="InRL home">[InRL]</a>
+
+    <ul class="nav-links" role="list">
+      <li class="nav-item">
+        <a href="shop.html" class="nav-link">
+          Shop
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="nav-dropdown" role="menu">
+          <a href="shop.html?cat=tops" role="menuitem"><span class="dd-icon">👕</span> Tops</a>
+          <a href="shop.html?cat=accessories" role="menuitem"><span class="dd-icon">🎩</span> Accessories</a>
+          <a href="shop.html?cat=limited" role="menuitem"><span class="dd-icon">⚡</span> Limited Drops</a>
+          <a href="shop.html?cat=bundles" role="menuitem"><span class="dd-icon">📦</span> Bundles</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">Business
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="nav-dropdown" role="menu">
+          <a href="#" role="menuitem"><span class="dd-icon">🏢</span> Enterprise</a>
+          <a href="#" role="menuitem"><span class="dd-icon">🤝</span> Partnerships</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="index.html#story" class="nav-link">Origin</a></li>
+      <li class="nav-item"><a href="#" class="nav-link">Press</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="nav-icon-btn" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <a href="cart.html" class="nav-icon-btn" aria-label="Shopping cart" aria-current="page">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge" style="display:none">0</span>
+      </a>
+      <a href="account.html" class="nav-icon-btn" aria-label="My Studio">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle mobile menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <a href="shop.html" class="mobile-nav-link">Shop</a>
+  <a href="#" class="mobile-nav-link">Business</a>
+  <a href="index.html#story" class="mobile-nav-link">Origin</a>
+  <a href="#" class="mobile-nav-link">Press</a>
+</nav>
+
+<!-- MAIN CART PAGE -->
+<div class="cart-page-wrap">
+  <main class="cart-page" id="main-content">
+    <div class="container">
+
+      <!-- Header -->
+      <div style="padding-top:48px; margin-bottom:40px;">
+        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; justify-content:space-between;">
+          <div>
+            <p class="eyebrow">Review your order</p>
+            <h1 class="display-md" style="margin-top:8px;">YOUR CART</h1>
+          </div>
+          <a href="shop.html" class="btn btn-ghost">← Continue Shopping</a>
+        </div>
+
+        <!-- Checkout steps indicator -->
+        <div class="checkout-steps" style="margin-top:32px;" aria-label="Checkout progress">
+          <div class="step active">
+            <div class="step-num">1</div>
+            <span>Cart</span>
+          </div>
+          <div class="step-sep"></div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <span>Shipping</span>
+          </div>
+          <div class="step-sep"></div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <span>Payment</span>
+          </div>
+          <div class="step-sep"></div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <span>Confirm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty cart state -->
+      <div class="cart-empty" style="display:none;" role="status" aria-live="polite">
+        <div class="cart-empty-icon" aria-hidden="true">🛒</div>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added anything yet. Browse our collection to get started.</p>
+        <a href="shop.html" class="btn btn-green btn-lg">Shop the Collection →</a>
+        <div style="margin-top:48px;">
+          <p class="eyebrow" style="justify-content:center; margin-bottom:20px;">Popular Right Now</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+            <a href="product.html?id=1" class="btn btn-ghost">👕 NFC Fingerprint Tee — $89</a>
+            <a href="product.html?id=2" class="btn btn-ghost">🧥 Digital Ghost Hoodie — $149</a>
+            <a href="product.html?id=8" class="btn btn-ghost">📦 Starter Kit Bundle — $199</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart content grid -->
+      <div class="cart-content" style="display:none;">
+        <div class="cart-grid">
+
+          <!-- LEFT: Cart Items -->
+          <div class="cart-items-col">
+
+            <!-- Free shipping info bar -->
+            <div class="info-bar blue" role="note">
+              <span>🚚</span>
+              <span>You're <strong id="freeShipAmount">$150.00</strong> away from free shipping!</span>
+            </div>
+
+            <!-- Free shipping progress -->
+            <div class="free-ship-bar">
+              <div class="free-ship-label">
+                <span>Shipping Progress</span>
+                <span id="freeShipPct">0%</span>
+              </div>
+              <div class="free-ship-track">
+                <div class="free-ship-fill" id="freeShipFill" style="width:0%;"></div>
+              </div>
+            </div>
+
+            <!-- Items header -->
+            <div class="cart-items-header">
+              <h2 class="heading-md">Items <span class="cart-item-count" style="color:var(--gray-mid); font-weight:400; font-size:16px;">0 Items</span></h2>
+              <button class="btn btn-ghost btn-sm" id="clearCartBtn" aria-label="Clear all cart items">Clear All</button>
+            </div>
+
+            <!-- Items list -->
+            <div class="cart-items-list" role="list" aria-label="Cart items" aria-live="polite"></div>
+
+            <!-- Restock notice (shows with items) -->
+            <div class="restock-banner" role="note">
+              <span>⚡</span>
+              <span>NFC Fingerprint Tee in <strong>Cobalt Blue / M</strong> is low in stock — only 34 left!</span>
+            </div>
+
+          </div><!-- /cart-items-col -->
+
+          <!-- RIGHT: Order Summary -->
+          <aside class="order-summary" aria-label="Order summary">
+            <h3>Order Summary</h3>
+
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <span class="subtotal-val">—</span>
+            </div>
+            <div class="summary-line">
+              <span>Shipping</span>
+              <span class="shipping-val">—</span>
+            </div>
+            <div class="summary-line">
+              <span>Tax (8%)</span>
+              <span class="tax-val">—</span>
+            </div>
+
+            <!-- Promo code -->
+            <div class="promo-row">
+              <input type="text" class="promo-input" placeholder="Promo code" aria-label="Enter promo code" autocomplete="off" spellcheck="false" maxlength="20">
+              <button class="btn btn-dark btn-sm promo-apply" aria-label="Apply promo code">Apply</button>
+            </div>
+
+            <div class="summary-line total">
+              <div>
+                <div>Total</div>
+                <div class="summary-total-sub">Incl. taxes & fees</div>
+              </div>
+              <div class="total-val">—</div>
+            </div>
+
+            <!-- Checkout CTA -->
+            <button class="btn btn-green checkout-btn btn-lg" aria-label="Proceed to checkout">
+              🔒 Checkout Securely
+            </button>
+
+            <!-- Payment methods -->
+            <div class="payment-icons" aria-label="Accepted payment methods">
+              <span class="pay-icon">VISA</span>
+              <span class="pay-icon">MC</span>
+              <span class="pay-icon">AMEX</span>
+              <span class="pay-icon">PayPal</span>
+              <span class="pay-icon">Apple Pay</span>
+              <span class="pay-icon">GPay</span>
+            </div>
+
+            <!-- Trust signals -->
+            <div class="trust-row" style="margin-top:16px;">
+              <div class="trust-item">
+                <span class="trust-item-icon">🔒</span>
+                SSL Secure
+              </div>
+              <div class="trust-item">
+                <span class="trust-item-icon">↩️</span>
+                30-Day Returns
+              </div>
+              <div class="trust-item">
+                <span class="trust-item-icon">🚚</span>
+                Fast Shipping
+              </div>
+            </div>
+
+            <!-- NFC setup reminder -->
+            <div style="margin-top:20px; padding:16px; background:rgba(0,255,87,0.06); border:1px solid rgba(0,255,87,0.15); border-radius:var(--r-md);">
+              <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--green); font-family:var(--font-mono); margin-bottom:8px;">
+                📡 NFC Setup Included
+              </div>
+              <p style="font-size:12px; color:var(--gray-light); line-height:1.6;">
+                Every InRL product ships with step-by-step NFC setup instructions. Get your digital profile live in under 2 minutes.
+              </p>
+            </div>
+
+          </aside>
+
+        </div><!-- /cart-grid -->
+      </div><!-- /cart-content -->
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- ══════════════════════════════════════
+       RECENTLY VIEWED / YOU MAY LIKE
+       ══════════════════════════════════════ -->
+  <section class="recently-viewed container" aria-labelledby="suggested-heading">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Don't miss these</p>
+        <h2 class="display-md" id="suggested-heading">COMPLETE THE LOOK</h2>
+      </div>
+      <a href="shop.html" class="btn btn-outline">View All →</a>
+    </div>
+
+    <div class="products-grid">
+
+      <article class="product-card" data-href="product.html?id=1">
+        <div class="product-card-header">
+          <span class="product-card-name">NFC Fingerprint Tee</span>
+          <span class="badge badge-new">NEW</span>
+        </div>
+        <div class="product-card-img" style="background:linear-gradient(135deg,#0099FF,#003388);">
+          <div class="product-img-bg" style="font-size:88px;">👕</div>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-card-price-box">$ 89</div>
+          <button class="product-card-buy-btn quick-add-btn"
+            data-id="1" data-name="NFC Fingerprint Tee" data-price="89" data-emoji="👕">BUY NOW ↗</button>
+        </div>
+      </article>
+
+      <article class="product-card" data-href="product.html?id=5">
+        <div class="product-card-header">
+          <span class="product-card-name">NFC Wristband</span>
+          <span class="badge badge-new">NEW</span>
+        </div>
+        <div class="product-card-img" style="background:linear-gradient(135deg,#111,#2A2A2A);">
+          <div class="product-img-bg" style="font-size:88px;">⌚</div>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-card-price-box">$ 39</div>
+          <button class="product-card-buy-btn quick-add-btn"
+            data-id="5" data-name="NFC Wristband" data-price="39" data-emoji="⌚">BUY NOW ↗</button>
+        </div>
+      </article>
+
+      <article class="product-card" data-href="product.html?id=3">
+        <div class="product-card-header">
+          <span class="product-card-name">Pixel Bucket Hat</span>
+        </div>
+        <div class="product-card-img" style="background:linear-gradient(135deg,#00FF57,#00AA33);">
+          <div class="product-img-bg" style="font-size:88px;">🎩</div>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-card-price-box">$ 65</div>
+          <button class="product-card-buy-btn quick-add-btn"
+            data-id="3" data-name="Pixel Bucket Hat" data-price="65" data-emoji="🎩">BUY NOW ↗</button>
+        </div>
+      </article>
+
+      <article class="product-card" data-href="product.html?id=8">
+        <div class="product-card-header">
+          <span class="product-card-name">Starter Kit Bundle</span>
+          <span class="badge" style="background:#FFE500;color:#000;">BUNDLE</span>
+        </div>
+        <div class="product-card-img" style="background:linear-gradient(135deg,#FF3366,#990033);">
+          <div class="product-img-bg" style="font-size:88px;">📦</div>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-card-price-box">$ 199</div>
+          <button class="product-card-buy-btn quick-add-btn"
+            data-id="8" data-name="Starter Kit Bundle" data-price="199" data-emoji="📦">BUY NOW ↗</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="font-size:28px;">[InRL]</a>
+          <p>Bringing digital identity to the real world through NFC-enabled streetwear. Wear your story.</p>
+          <div class="footer-socials" role="list">
+            <a href="#" class="social-link" role="listitem" aria-label="Instagram">IG</a>
+            <a href="#" class="social-link" role="listitem" aria-label="Twitter/X">𝕏</a>
+            <a href="#" class="social-link" role="listitem" aria-label="TikTok">TK</a>
+            <a href="#" class="social-link" role="listitem" aria-label="Discord">DC</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html?cat=tops">Tops</a></li>
+            <li><a href="shop.html?cat=accessories">Accessories</a></li>
+            <li><a href="shop.html?cat=limited">Limited Drops</a></li>
+            <li><a href="shop.html?cat=bundles">Bundles</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html#story">Our Story</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">NFC Setup</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 InRL. All rights reserved.</p>
+        <nav class="footer-legal" aria-label="Legal links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</div><!-- /cart-page-wrap -->
+
+<script src="app.js"></script>
+<script>
+  // Free shipping progress bar update
+  function updateShippingBar() {
+    const sub = Cart.getSubtotal();
+    const FREE_SHIP_THRESHOLD = 150;
+    const pct = Math.min((sub / FREE_SHIP_THRESHOLD) * 100, 100);
+    const remaining = Math.max(FREE_SHIP_THRESHOLD - sub, 0);
+
+    const fill   = document.getElementById('freeShipFill');
+    const pctEl  = document.getElementById('freeShipPct');
+    const amtEl  = document.getElementById('freeShipAmount');
+    const infoBar = document.querySelector('.info-bar.blue');
+
+    if (fill)   fill.style.width = pct + '%';
+    if (pctEl)  pctEl.textContent = Math.round(pct) + '%';
+    if (amtEl)  amtEl.textContent = '$' + remaining.toFixed(2);
+
+    if (remaining === 0 && infoBar) {
+      infoBar.innerHTML = '<span>🎉</span><span><strong>You unlocked free shipping!</strong> Enjoy complimentary delivery on this order.</span>';
+      infoBar.className = 'info-bar green';
+    }
+  }
+
+  // Clear cart
+  document.getElementById('clearCartBtn')?.addEventListener('click', () => {
+    if (confirm('Remove all items from your cart?')) {
+      Cart.clear();
+      // Re-init cart page rendering
+      initCartPage();
+      updateShippingBar();
+    }
+  });
+
+  // Listen for cart updates (re-fire the bar)
+  window.addEventListener('cart:update', () => {
+    updateShippingBar();
+  });
+
+  // Initial run after DOM + app.js init
+  document.addEventListener('DOMContentLoaded', () => {
+    // Small delay to let initCartPage() run first
+    setTimeout(updateShippingBar, 100);
+  });
+</script>
+</body>
+</html>

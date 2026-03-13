@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="InRL — My Studio. Manage your NFC wardrobe and digital identity.">
+  <title>My Studio — InRL</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    * { -webkit-font-smoothing: antialiased; }
+    html, body { height: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font: inherit; background: none; border: none; padding: 0; }
+
+    /* ════════════════════════════════════════
+       PAGE SHELL
+       ════════════════════════════════════════ */
+    .page {
+      display: flex;
+      height: 100vh;
+      background: #2b2b2b;
+      font-family: 'Roboto Mono', monospace;
+      overflow: hidden;
+    }
+
+    /* ════════════════════════════════════════
+       SIDEBAR
+       ════════════════════════════════════════ */
+    .sidebar {
+      width: 300px;
+      flex-shrink: 0;
+      background: #1c1c1c;
+      border-right: 1.5px solid #939393;
+      display: flex;
+      flex-direction: column;
+      padding: 32px 0 28px;
+    }
+
+    /* Logo */
+    .logo {
+      padding: 0 36px;
+      margin-bottom: 48px;
+    }
+
+    .logo svg { display: block; width: 100px; height: 40px; }
+
+    /* Top rule */
+    .sidebar-rule {
+      height: 1.5px;
+      background: #939393;
+      margin: 0 0 28px;
+    }
+
+    /* Nav */
+    .sidebar-nav {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 36px;
+      font-size: clamp(14px, 1.1vw, 18px);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-item:hover { color: #fff; background: rgba(255,255,255,0.04); }
+
+    .nav-item.active {
+      color: #00e44c;
+      background: rgba(0,228,76,0.07);
+      border-left: 2px solid #00e44c;
+      padding-left: 34px;
+    }
+
+    .nav-item svg, .nav-item img { flex-shrink: 0; width: 22px; height: 22px; }
+
+    /* Bottom section */
+    .sidebar-footer {
+      padding: 24px 36px 0;
+      border-top: 1.5px solid #939393;
+    }
+
+    .logout-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(14px, 1.1vw, 18px);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 20px;
+      transition: color 0.2s;
+    }
+
+    .logout-link:hover { color: #fff; }
+    .logout-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .copyright {
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.04em;
+    }
+
+    /* ════════════════════════════════════════
+       MAIN CONTENT
+       ════════════════════════════════════════ */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top header strip */
+    .main-header {
+      flex-shrink: 0;
+      border-bottom: 1.5px solid #939393;
+      padding: 0 32px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      background: #2b2b2b;
+    }
+
+    .studio-title {
+      font-size: clamp(24px, 3.2vw, 48px);
+      font-weight: 700;
+      color: #00e44c;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    /* Cards area */
+    .main-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 32px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.1) transparent;
+    }
+
+    /* ════════════════════════════════════════
+       WARDROBE GRID
+       ════════════════════════════════════════ */
+    .wardrobe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      max-width: 1400px;
+    }
+
+    /* ── WARDROBE CARD ── */
+    .wardrobe-card {
+      display: flex;
+      flex-direction: column;
+      background: #1f1f1f;
+      border: 1.5px solid #939393;
+    }
+
+    /* Card top bar: LIVE label + three dots */
+    .card-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      height: 40px;
+      background: #2b2b2b;
+      border-bottom: 1.5px solid #939393;
+      flex-shrink: 0;
+    }
+
+    .card-live {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #939393;
+      text-transform: uppercase;
+    }
+
+    .card-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .card-dots span {
+      display: block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #939393;
+      transition: background 0.2s;
+    }
+
+    .card-dots:hover span { background: #fff; }
+
+    /* Card image */
+    .card-image {
+      width: 100%;
+      aspect-ratio: 357 / 341;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1.5px solid #939393;
+    }
+
+    /* Card name bar */
+    .card-namebar {
+      padding: 14px 16px 10px;
+      background: #2b2b2b;
+      border-bottom: 1.5px solid #939393;
+    }
+
+    .card-name {
+      font-size: clamp(14px, 1.3vw, 20px);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    /* Card date bar */
+    .card-datebar {
+      padding: 10px 16px;
+      background: #2b2b2b;
+      border-bottom: 1.5px solid #939393;
+    }
+
+    .card-date {
+      font-size: clamp(11px, 0.9vw, 14px);
+      font-weight: 500;
+      color: #939393;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    /* Card manage bar */
+    .card-managebar {
+      padding: 12px 16px;
+      background: #1c1c1c;
+      border-top: 0;
+    }
+
+    .card-manage-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(11px, 0.9vw, 14px);
+      font-weight: 500;
+      color: #00e44c;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-family: 'Roboto Mono', monospace;
+      transition: opacity 0.2s;
+    }
+
+    .card-manage-btn:hover { opacity: 0.75; }
+
+    .card-manage-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* ── EMPTY / ADD CARD ── */
+    .wardrobe-card-add {
+      border: 1.5px solid #939393;
+      background: #1f1f1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 357 / 537;
+      cursor: pointer;
+      transition: border-color 0.22s, background 0.22s;
+    }
+
+    .wardrobe-card-add:hover {
+      border-color: rgba(0,228,76,0.4);
+      background: #222;
+    }
+
+    .crosshair {
+      position: relative;
+      width: 60px;
+      height: 60px;
+    }
+
+    .crosshair::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 0; right: 0;
+      height: 1.5px;
+      background: #939393;
+      transform: translateY(-50%);
+    }
+
+    .crosshair::after {
+      content: '';
+      position: absolute;
+      left: 50%; top: 0; bottom: 0;
+      width: 1.5px;
+      background: #939393;
+      transform: translateX(-50%);
+    }
+
+    .wardrobe-card-add:hover .crosshair::before,
+    .wardrobe-card-add:hover .crosshair::after { background: rgba(0,228,76,0.5); }
+
+    /* ════════════════════════════════════════
+       RESPONSIVE BREAKPOINTS
+       ════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .sidebar { width: 240px; }
+    }
+
+    @media (max-width: 680px) {
+      .page { flex-direction: column; }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        padding: 12px 16px;
+        border-right: none;
+        border-bottom: 1.5px solid #939393;
+        flex-shrink: 0;
+      }
+
+      .logo { margin-bottom: 0; padding: 0 16px 0 0; }
+      .sidebar-rule { display: none; }
+
+      .sidebar-nav { flex-direction: row; flex: 1; gap: 0; }
+
+      .nav-item {
+        padding: 8px 12px;
+        font-size: 11px;
+        gap: 6px;
+      }
+
+      .nav-item.active { border-left: none; border-bottom: 2px solid #00e44c; padding-left: 12px; }
+
+      .sidebar-footer { display: none; }
+
+      .wardrobe-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .wardrobe-grid { grid-template-columns: 1fr; }
+      .main-header { height: 56px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ════════════════════
+       SIDEBAR
+       ════════════════════ -->
+  <aside class="sidebar">
+
+    <!-- INRL logo mark -->
+    <div class="logo">
+      <svg viewBox="0 0 100 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="INRL">
+        <!-- I -->
+        <rect x="0" y="2"  width="5"  height="32" fill="#00E44C"/>
+        <rect x="3" y="0"  width="3"  height="4"  fill="#00E44C"/>
+        <rect x="3" y="30" width="3"  height="4"  fill="#00E44C"/>
+        <!-- N -->
+        <rect x="12" y="2"  width="4" height="32" fill="#00E44C"/>
+        <rect x="28" y="2"  width="4" height="32" fill="#00E44C"/>
+        <rect x="12" y="2"  width="20" height="4"  fill="#00E44C"/>
+        <!-- R -->
+        <rect x="38" y="2"  width="4" height="32" fill="#00E44C"/>
+        <rect x="38" y="2"  width="16" height="4"  fill="#00E44C"/>
+        <rect x="38" y="18" width="16" height="4"  fill="#00E44C"/>
+        <rect x="50" y="6"  width="4" height="16"  fill="#00E44C"/>
+        <rect x="47" y="20" width="11" height="4"  fill="#00E44C"/>
+        <!-- L -->
+        <rect x="62" y="2"  width="4" height="32" fill="#00E44C"/>
+        <rect x="62" y="30" width="16" height="4"  fill="#00E44C"/>
+      </svg>
+    </div>
+
+    <div class="sidebar-rule"></div>
+
+    <nav class="sidebar-nav" aria-label="Studio navigation">
+      <a href="shop.html" class="nav-item">
+        <img src="icons/w-basket.svg" alt="" aria-hidden="true" width="22" height="22">
+        Shop Now
+      </a>
+      <a href="account.html" class="nav-item active" aria-current="page">
+        <img src="icons/w-wardrobe.svg" alt="" aria-hidden="true" width="22" height="22">
+        My Wardrobe
+      </a>
+      <a href="#" class="nav-item">
+        <img src="icons/w-settings.svg" alt="" aria-hidden="true" width="22" height="22">
+        Account Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="index.html" class="logout-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Logout
+      </a>
+      <p class="copyright">©2025 INRL</p>
+    </div>
+
+  </aside>
+
+  <!-- ════════════════════
+       MAIN
+       ════════════════════ -->
+  <div class="main">
+
+    <header class="main-header">
+      <h1 class="studio-title">Nico's Studio</h1>
+    </header>
+
+    <div class="main-body">
+      <div class="wardrobe-grid">
+
+        <!-- Card 1: My Concert Fit -->
+        <article class="wardrobe-card">
+          <div class="card-topbar">
+            <span class="card-live">Live</span>
+            <div class="card-dots" role="button" aria-label="Card options" tabindex="0">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <img class="card-image" src="https://placehold.co/357x341" alt="My Concert Fit wardrobe item">
+          <div class="card-namebar">
+            <p class="card-name">My Concert Fit</p>
+          </div>
+          <div class="card-datebar">
+            <p class="card-date">Activated 2025.12.10</p>
+          </div>
+          <div class="card-managebar">
+            <button class="card-manage-btn">
+              Manage Content
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 2: London 2K25 -->
+        <article class="wardrobe-card">
+          <div class="card-topbar">
+            <span class="card-live">Live</span>
+            <div class="card-dots" role="button" aria-label="Card options" tabindex="0">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <img class="card-image" src="https://placehold.co/356x341" alt="London 2K25 wardrobe item">
+          <div class="card-namebar">
+            <p class="card-name">London 2K25</p>
+          </div>
+          <div class="card-datebar">
+            <p class="card-date">Activated 2025.12.15</p>
+          </div>
+          <div class="card-managebar">
+            <button class="card-manage-btn">
+              Manage Content
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 3: Add New -->
+        <div class="wardrobe-card-add" role="button" aria-label="Add new wardrobe item" tabindex="0">
+          <div class="crosshair" aria-hidden="true"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

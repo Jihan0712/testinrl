@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="InRL — Bring your digital identity to the real world. NFC-enabled streetwear for the connected generation.">
+  <title>InRL — Bring Your Digital Identity to the Real World</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="page-loader">
+  <div class="page-loader-logo">[InRL]</div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner container">
+    <a href="index.html" class="nav-logo" aria-label="InRL home">[InRL]</a>
+
+    <ul class="nav-links" role="list">
+      <li class="nav-item">
+        <a href="shop.html" class="nav-link">
+          Shop
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="nav-dropdown" role="menu">
+          <a href="shop.html?cat=tops" role="menuitem"><span class="dd-icon">👕</span> Tops</a>
+          <a href="shop.html?cat=accessories" role="menuitem"><span class="dd-icon">🎩</span> Accessories</a>
+          <a href="shop.html?cat=limited" role="menuitem"><span class="dd-icon">⚡</span> Limited Drops</a>
+          <a href="shop.html?cat=bundles" role="menuitem"><span class="dd-icon">📦</span> Bundles</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          Business
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="nav-dropdown" role="menu">
+          <a href="#" role="menuitem"><span class="dd-icon">🏢</span> Enterprise</a>
+          <a href="#" role="menuitem"><span class="dd-icon">🤝</span> Partnerships</a>
+          <a href="#" role="menuitem"><span class="dd-icon">🎯</span> Custom Orders</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="#story" class="nav-link">Origin</a></li>
+      <li class="nav-item"><a href="#" class="nav-link">Press</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="nav-icon-btn" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <a href="cart.html" class="nav-icon-btn" aria-label="Shopping cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge" style="display:none">0</span>
+      </a>
+      <a href="account.html" class="nav-icon-btn" aria-label="My Studio">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <a href="shop.html" class="mobile-nav-link">Shop</a>
+  <a href="#" class="mobile-nav-link">Business</a>
+  <a href="#story" class="mobile-nav-link">Origin</a>
+  <a href="#" class="mobile-nav-link">Press</a>
+  <div style="margin-top:40px; display:flex; flex-direction:column; gap:12px;">
+    <a href="cart.html" class="btn btn-green btn-lg">View Cart</a>
+    <a href="shop.html" class="btn btn-outline btn-lg" style="justify-content:center;">Shop Now</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HERO SECTION (matches Figma design)
+     ══════════════════════════════════════ -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-grid container">
+
+    <!-- Main Hero Card (blue) -->
+    <div class="hero-card">
+
+      <!-- Hero Slides -->
+      <div class="hero-slide-content active" id="slide-1">
+        <div>
+          <div class="hero-tag">New Collection 2026</div>
+          <h1 class="hero-title">
+            BRING<br>YOUR DIGITAL<br>IDENTITY<br>
+            <span class="hl">to the<br>real world</span>
+          </h1>
+        </div>
+      </div>
+      <div class="hero-slide-content" id="slide-2">
+        <div>
+          <div class="hero-tag">NFC Technology</div>
+          <h1 class="hero-title">
+            WEAR<br>YOUR<br>
+            <span class="hl">digital<br>self</span>
+          </h1>
+        </div>
+      </div>
+      <div class="hero-slide-content" id="slide-3">
+        <div>
+          <div class="hero-tag">Limited Drop ⚡</div>
+          <h1 class="hero-title">
+            SIGNAL<br>HOODIE<br>
+            <span class="hl">drop now<br>live</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- Arrow SVG (brush stroke) -->
+      <svg class="hero-arrow-svg" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M5 30 Q30 5 80 28" stroke="#000" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.7"/>
+        <path d="M68 15 L80 28 L62 32" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.7"/>
+      </svg>
+
+      <!-- Bottom area with CTAs + counter -->
+      <div class="hero-bottom">
+        <div class="hero-actions">
+          <a href="#" class="btn btn-yellow btn-lg">TRY THE DEMO <span class="icon-arrow">↗</span></a>
+          <a href="shop.html" class="btn btn-white btn-lg">SHOP NOW</a>
+        </div>
+        <div class="hero-counter-row">
+          <div class="hero-dots">
+            <button class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+            <button class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+            <button class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+          </div>
+          <span class="hero-slide-label mono" style="font-size:12px; color:rgba(0,0,0,0.5); letter-spacing:0.1em;">01 / 03</span>
+          <div class="hero-slide-btns">
+            <button class="hero-slide-btn hero-prev" aria-label="Previous slide">‹</button>
+            <button class="hero-slide-btn hero-next" aria-label="Next slide">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar: product circle + decorations -->
+    <aside class="hero-side" aria-hidden="true">
+      <div style="position:relative;">
+        <div class="hero-circle">
+          <div class="product-art">
+            <!-- CSS t-shirt representation -->
+            <svg viewBox="0 0 200 220" width="200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- T-shirt body -->
+              <path d="M40 60 L10 90 L35 100 L35 200 L165 200 L165 100 L190 90 L160 60 Q145 50 130 48 Q115 54 100 54 Q85 54 70 48 Q55 50 40 60Z" fill="#EFEFEF" stroke="#CCC" stroke-width="1"/>
+              <!-- Collar -->
+              <path d="M70 48 Q85 62 100 62 Q115 62 130 48" fill="none" stroke="#CCC" stroke-width="1.5"/>
+              <!-- Swirl/fingerprint graphic on shirt -->
+              <g transform="translate(100,135)" opacity="0.6">
+                <circle r="40" fill="none" stroke="#00AAFF" stroke-width="1.5" opacity="0.4"/>
+                <circle r="30" fill="none" stroke="#00FF57" stroke-width="1.5" opacity="0.5"/>
+                <circle r="20" fill="none" stroke="#00AAFF" stroke-width="1.5" opacity="0.6"/>
+                <circle r="10" fill="none" stroke="#00FF57" stroke-width="2" opacity="0.8"/>
+                <circle r="3" fill="#00FF57"/>
+              </g>
+              <!-- NFC chip indicator -->
+              <rect x="82" y="175" width="36" height="18" rx="4" fill="#1A1A1A" opacity="0.8"/>
+              <text x="100" y="188" text-anchor="middle" font-family="monospace" font-size="7" fill="#00FF57">[NFC]</text>
+              <!-- InRL label on shirt -->
+              <text x="100" y="108" text-anchor="middle" font-family="monospace" font-size="9" fill="#555" letter-spacing="1">[InRL]</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Holographic sparkles -->
+        <svg class="sparkle" style="position:absolute; bottom:-10px; right:-25px; width:65px;" viewBox="0 0 65 65" fill="none" aria-hidden="true">
+          <path d="M32.5 2 L35.5 29.5 L63 32.5 L35.5 35.5 L32.5 63 L29.5 35.5 L2 32.5 L29.5 29.5 Z" fill="url(#grad1)"/>
+          <defs>
+            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff9ff3"/>
+              <stop offset="50%" stop-color="#54a0ff"/>
+              <stop offset="100%" stop-color="#feca57"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <svg class="sparkle" style="position:absolute; bottom:40px; right:40px; width:40px; animation-delay:-3s;" viewBox="0 0 65 65" fill="none" aria-hidden="true">
+          <path d="M32.5 8 L34.5 30.5 L57 32.5 L34.5 34.5 L32.5 57 L30.5 34.5 L8 32.5 L30.5 30.5 Z" fill="url(#grad2)"/>
+          <defs>
+            <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#48dbfb"/>
+              <stop offset="50%" stop-color="#ff6b6b"/>
+              <stop offset="100%" stop-color="#5f27cd"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Side stats -->
+      <div style="display:flex; flex-direction:column; gap:12px; width:100%;">
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:16px 20px;">
+          <div style="font-family:var(--font-mono); font-size:10px; color:var(--gray-mid); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px;">NFC Taps Today</div>
+          <div style="font-family:var(--font-display); font-size:32px; color:var(--green);">48,291</div>
+        </div>
+        <div style="background:rgba(0,170,255,0.08); border:1px solid rgba(0,170,255,0.2); border-radius:16px; padding:16px 20px;">
+          <div style="font-family:var(--font-mono); font-size:10px; color:var(--blue); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px;">Items Connected</div>
+          <div style="font-family:var(--font-display); font-size:32px; color:var(--white);">12K+</div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<!-- TICKER STRIP -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <!-- Duplicated for seamless loop -->
+    <span class="ticker-item">NEW ARRIVALS</span>
+    <span class="ticker-item">NFC ENABLED</span>
+    <span class="ticker-item">DIGITAL IDENTITY</span>
+    <span class="ticker-item">STREETWEAR × TECH</span>
+    <span class="ticker-item">FREE SHIPPING $150+</span>
+    <span class="ticker-item">SPRING DROP 2026</span>
+    <span class="ticker-item">NEW ARRIVALS</span>
+    <span class="ticker-item">NFC ENABLED</span>
+    <span class="ticker-item">DIGITAL IDENTITY</span>
+    <span class="ticker-item">STREETWEAR × TECH</span>
+    <span class="ticker-item">FREE SHIPPING $150+</span>
+    <span class="ticker-item">SPRING DROP 2026</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     NEW ARRIVALS
+     ══════════════════════════════════════ -->
+<section class="section-pad" aria-labelledby="new-arrivals-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Fresh off the press</p>
+        <h2 class="display-md" id="new-arrivals-heading">NEW ARRIVALS</h2>
+      </div>
+      <a href="shop.html" class="btn btn-outline">View All <span>→</span></a>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- Product 1 -->
+      <article class="product-card reveal" data-href="product.html?id=1" data-cat="tops" data-price="89" data-name="NFC Fingerprint Tee">
+        <div class="product-card-header">
+          <span class="product-card-name">NFC Fingerprint Tee</span>
+          <span class="badge badge-new">NEW</span>
+        </div>
+        <div class="product-card-img" style="background: linear-gradient(135deg, #0099FF 0%, #003388 100%);">
+          <div class="product-img-bg" style="font-size:96px;">👕</div>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-card-price-box">$ 89</div>
+          <button class="product-card-buy-btn quick-add-btn"
+            data-id="1" data-name="NFC Fingerprint Tee" data-price="89" data-emoji="👕">BUY NOW ↗</button>
+        </div>
+      </article>
+
+      <!-- Product 2 -->
+      <article class="product-card reveal reveal-delay-1" data-href="product.html?id=2" data-cat="tops" data-price="149" data-name="Digital Ghost Hoodie">
+        <div class="product-card-header">
+          <span class="product-card-name">Digital Ghost Hoodie</span>
+          <span class="badge badge-hot">HOT</span>
+        </div>
+        <div class="product-card-img" style="background: linear-gradient(135deg, #1A1A1A 0%, #333 100%);">
+          <div class="product-img-bg" style="font-size:96px;">🧥</div>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-card-price-box">$ 149</div>
+          <button class="product-card-buy-btn quick-add-btn"
+            data-id="2" data-name="Digital Ghost Hoodie" data-price="149" data-emoji="🧥">BUY NOW ↗</button>
+        </div>
+      </article>
+
+      <!-- Product 3 -->
+      <article class="product-card reveal reveal-delay-2" data-href="product.html?id=3" data-cat="accessories" data-price="65" data-name="Pixel Bucket Hat">
+        <div class="product-card-header">
+          <span class="product-card-name">Pixel Bucket Hat</span>
+          <span class="badge badge-new">NEW</span>
+        </div>
+        <div class="product-card-img" style="background: linear-gradient(135deg, #00FF57 0%, #00AA33 100%);">
+          <div class="product-img-bg" style="font-size:96px;">🎩</div>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-card-price-box">$ 65</div>
+          <button class="product-card-buy-btn quick-add-btn"
+            data-id="3" data-name="Pixel Bucket Hat" data-price="65" data-emoji="🎩">BUY NOW ↗</button>
+        </div>
+      </article>
+
+      <!-- Product 4 -->
+      <article class="product-card reveal reveal-delay-3" data-href="product.html?id=4" data-cat="tops" data-price="99" data-name="Signal Crewneck">
+        <div class="product-card-header">
+          <span class="product-card-name">Signal Crewneck</span>
+        </div>
+        <div class="product-card-img" style="background: linear-gradient(135deg, #FFE500 0%, #CC9900 100%);">
+          <div class="product-img-bg" style="font-size:96px;">🧶</div>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-card-price-box">$ 99</div>
+          <button class="product-card-buy-btn quick-add-btn"
+            data-id="4" data-name="Signal Crewneck" data-price="99" data-emoji="🧶">BUY NOW ↗</button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FEATURED BANNER
+     ══════════════════════════════════════ -->
+<section class="section-pad" aria-labelledby="featured-heading">
+  <div class="container">
+    <div class="featured-banner reveal">
+      <div>
+        <p class="eyebrow" style="color:rgba(0,0,0,0.5);">Limited Drop</p>
+        <h2 class="featured-banner-title" id="featured-heading">SIGNAL<br>HOODIE<br>DROP</h2>
+        <p class="featured-banner-sub">Our most technically advanced hoodie yet. NFC-embedded, QR-linked, identity-verified. Only 500 units worldwide.</p>
+        <div class="featured-banner-actions">
+          <a href="product.html?id=2" class="btn btn-dark btn-lg">Shop the Drop <span>→</span></a>
+          <a href="#features" class="btn btn-outline btn-lg" style="border-color:rgba(0,0,0,0.3); color:rgba(0,0,0,0.7);">Learn More</a>
+        </div>
+      </div>
+      <div style="position:relative; flex-shrink:0;">
+        <div style="width:240px; height:280px; background:rgba(0,0,0,0.08); border-radius:24px; display:flex; align-items:center; justify-content:center;">
+          <svg viewBox="0 0 180 220" width="180" fill="none">
+            <path d="M35 55 L8 82 L30 92 L30 195 L150 195 L150 92 L172 82 L145 55 Q132 46 118 44 Q104 50 90 50 Q76 50 62 44 Q48 46 35 55Z" fill="#111" stroke="#333" stroke-width="1"/>
+            <path d="M62 44 Q76 58 90 58 Q104 58 118 44" fill="none" stroke="#333" stroke-width="1.5"/>
+            <g transform="translate(90,130)">
+              <circle r="35" fill="none" stroke="rgba(0,255,87,0.5)" stroke-width="1.5"/>
+              <circle r="25" fill="none" stroke="rgba(0,170,255,0.5)" stroke-width="1.5"/>
+              <circle r="15" fill="none" stroke="rgba(0,255,87,0.7)" stroke-width="1.5"/>
+              <circle r="6" fill="rgba(0,255,87,0.9)"/>
+            </g>
+            <rect x="72" y="172" width="36" height="16" rx="4" fill="#00FF57" opacity="0.9"/>
+            <text x="90" y="184" text-anchor="middle" font-family="monospace" font-size="6" fill="#000">[NFC]</text>
+          </svg>
+        </div>
+        <div style="position:absolute; top:-10px; right:-10px; background:var(--yellow); font-family:var(--font-mono); font-size:11px; font-weight:700; padding:8px 14px; border-radius:100px; color:var(--black); letter-spacing:0.08em;">500 ONLY</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     STATS
+     ══════════════════════════════════════ -->
+<section class="section-pad" aria-label="Brand statistics">
+  <div class="container">
+    <div class="stats-bar reveal">
+      <div class="stat-item">
+        <div class="stat-number">48K+</div>
+        <div class="stat-label">Daily NFC Taps</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">12K</div>
+        <div class="stat-label">Items Connected</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">Satisfied Customers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">82+</div>
+        <div class="stat-label">Countries Reached</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     HOW IT WORKS / FEATURES
+     ══════════════════════════════════════ -->
+<section class="section-pad" id="features" aria-labelledby="features-heading">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:60px;">
+      <p class="eyebrow" style="justify-content:center;">The Technology</p>
+      <h2 class="display-md reveal" id="features-heading" style="margin-top:12px;">HOW IT WORKS</h2>
+      <p class="body-lg text-gray reveal" style="max-width:520px; margin:16px auto 0;">Each InRL product is embedded with a unique NFC chip linked to your digital identity profile.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon green">📡</div>
+        <h3 class="feature-title">NFC Chip Embedded</h3>
+        <p class="feature-desc">Invisible NFC chip sewn into every garment. Tap any NFC-enabled phone to it — no app needed.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon blue">🪪</div>
+        <h3 class="feature-title">Digital ID Profile</h3>
+        <p class="feature-desc">Link your social media, portfolio, crypto wallet, or any URL to your unique identity profile.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon yellow">⚡</div>
+        <h3 class="feature-title">Instant Share</h3>
+        <p class="feature-desc">One tap. Your entire digital world delivered instantly — no cards, no apps, no friction.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon pink">🔐</div>
+        <h3 class="feature-title">Secure & Private</h3>
+        <p class="feature-desc">You control what's visible. End-to-end encrypted. Your data, your rules, always.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     BRAND STORY
+     ══════════════════════════════════════ -->
+<section class="section-pad" id="story" aria-labelledby="story-heading">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-img reveal">
+        <div class="story-img-inner">
+          <svg viewBox="0 0 200 200" width="180" opacity="0.15" fill="none">
+            <circle cx="100" cy="100" r="90" stroke="white" stroke-width="2"/>
+            <circle cx="100" cy="100" r="65" stroke="white" stroke-width="2"/>
+            <circle cx="100" cy="100" r="40" stroke="white" stroke-width="2"/>
+            <circle cx="100" cy="100" r="15" fill="white" opacity="0.5"/>
+            <line x1="10" y1="100" x2="190" y2="100" stroke="white" stroke-width="1" opacity="0.4"/>
+            <line x1="100" y1="10" x2="100" y2="190" stroke="white" stroke-width="1" opacity="0.4"/>
+          </svg>
+        </div>
+        <!-- Floating badge -->
+        <div style="position:absolute; bottom:24px; left:24px; background:var(--dark-2); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:16px 20px; backdrop-filter:blur(10px);">
+          <div style="font-family:var(--font-mono); font-size:10px; color:var(--gray-mid); letter-spacing:0.12em; text-transform:uppercase;">Founded</div>
+          <div style="font-family:var(--font-display); font-size:28px; color:var(--white); margin-top:2px;">2024</div>
+        </div>
+      </div>
+
+      <div class="story-content reveal">
+        <p class="eyebrow">Our Origin</p>
+        <h2 class="display-md" id="story-heading">WE BRIDGE<br><span style="color:var(--green)">DIGITAL</span><br>& PHYSICAL</h2>
+        <p>Born from the intersection of streetwear culture and cutting-edge technology, InRL exists to challenge the boundary between your online identity and your physical presence.</p>
+        <p>We believe your clothes should tell your story — not just through fabric and design, but through the connections they create. Every InRL piece is a conversation starter, a portfolio, a handshake, all in one.</p>
+        <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:32px;">
+          <span class="tag tag-green">Sustainable</span>
+          <span class="tag tag-blue">NFC Enabled</span>
+          <span class="tag tag-yellow">USA Designed</span>
+        </div>
+        <a href="shop.html" class="btn btn-green btn-lg">Explore Collection <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     MORE PRODUCTS
+     ══════════════════════════════════════ -->
+<section class="section-pad" aria-labelledby="trending-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Most wanted</p>
+        <h2 class="display-md" id="trending-heading">TRENDING NOW</h2>
+      </div>
+      <a href="shop.html" class="btn btn-outline">See All →</a>
+    </div>
+    <div class="products-grid">
+
+      <article class="product-card reveal" data-href="product.html?id=5" data-cat="accessories" data-price="39" data-name="NFC Wristband">
+        <div class="product-card-header">
+          <span class="product-card-name">NFC Wristband</span>
+          <span class="badge badge-new">NEW</span>
+        </div>
+        <div class="product-card-img" style="background: linear-gradient(135deg, #111 0%, #2A2A2A 100%);">
+          <div class="product-img-bg" style="font-size:88px;">⌚</div>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-card-price-box">$ 39</div>
+          <button class="product-card-buy-btn quick-add-btn"
+            data-id="5" data-name="NFC Wristband" data-price="39" data-emoji="⌚">BUY NOW ↗</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-1" data-href="product.html?id=6" data-cat="accessories" data-price="25" data-name="Identity Patch">
+        <div class="product-card-header">
+          <span class="product-card-name">Identity Patch</span>
+        </div>
+        <div class="product-card-img" style="background: linear-gradient(135deg, #4A0080 0%, #2A0050 100%);">
+          <div class="product-img-bg" style="font-size:88px;">🔖</div>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-card-price-box">$ 25</div>
+          <button class="product-card-buy-btn quick-add-btn"
+            data-id="6" data-name="Identity Patch" data-price="25" data-emoji="🔖">BUY NOW ↗</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-2" data-href="product.html?id=7" data-cat="tops" data-price="189" data-name="Wave Bomber">
+        <div class="product-card-header">
+          <span class="product-card-name">Wave Bomber</span>
+          <span class="badge badge-sale">SALE</span>
+        </div>
+        <div class="product-card-img" style="background: linear-gradient(135deg, #003366 0%, #001833 100%);">
+          <div class="product-img-bg" style="font-size:88px;">🧣</div>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-card-price-box">$ 149</div>
+          <button class="product-card-buy-btn quick-add-btn"
+            data-id="7" data-name="Wave Bomber" data-price="149" data-emoji="🧣">BUY NOW ↗</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-3" data-href="product.html?id=8" data-cat="bundles" data-price="199" data-name="Starter Kit Bundle">
+        <div class="product-card-header">
+          <span class="product-card-name">Starter Kit Bundle</span>
+          <span class="badge" style="background:#FFE500; color:#000;">BUNDLE</span>
+        </div>
+        <div class="product-card-img" style="background: linear-gradient(135deg, #FF3366 0%, #990033 100%);">
+          <div class="product-img-bg" style="font-size:88px;">📦</div>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-card-price-box">$ 199</div>
+          <button class="product-card-buy-btn quick-add-btn"
+            data-id="8" data-name="Starter Kit Bundle" data-price="199" data-emoji="📦">BUY NOW ↗</button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     NEWSLETTER
+     ══════════════════════════════════════ -->
+<section class="section-pad">
+  <div class="container">
+    <div class="newsletter reveal">
+      <p class="eyebrow" style="justify-content:center;">Join the community</p>
+      <h2 class="display-md">STAY CONNECTED</h2>
+      <p>Early access to drops, exclusive offers, and tech updates — delivered to your inbox. No spam, ever.</p>
+      <form class="newsletter-form" novalidate>
+        <input type="email" placeholder="your@email.com" aria-label="Email address" required autocomplete="email">
+        <button type="submit" class="btn btn-green">Subscribe <span>→</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="font-size:28px;">[InRL]</a>
+        <p>Bringing digital identity to the real world through NFC-enabled streetwear. Wear your story.</p>
+        <div class="footer-socials" role="list">
+          <a href="#" class="social-link" role="listitem" aria-label="Instagram">IG</a>
+          <a href="#" class="social-link" role="listitem" aria-label="Twitter/X">𝕏</a>
+          <a href="#" class="social-link" role="listitem" aria-label="TikTok">TK</a>
+          <a href="#" class="social-link" role="listitem" aria-label="Discord">DC</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html?cat=tops">Tops</a></li>
+          <li><a href="shop.html?cat=accessories">Accessories</a></li>
+          <li><a href="shop.html?cat=limited">Limited Drops</a></li>
+          <li><a href="shop.html?cat=bundles">Bundles</a></li>
+          <li><a href="shop.html">New Arrivals</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Business</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">NFC Setup</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 InRL. All rights reserved.</p>
+      <nav class="footer-legal" aria-label="Legal links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Settings</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

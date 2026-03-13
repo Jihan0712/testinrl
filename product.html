@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NFC Fingerprint Tee — InRL. Embed your digital identity into the fabric of your style.">
+  <title>NFC Fingerprint Tee — InRL</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* Gallery color themes per variant */
+    .gallery-v1 { background: linear-gradient(135deg, #0099FF 0%, #003388 100%); }
+    .gallery-v2 { background: linear-gradient(135deg, #001833 0%, #003366 100%); }
+    .gallery-v3 { background: linear-gradient(135deg, #00DD44 0%, #006622 100%); }
+    .gallery-v4 { background: linear-gradient(135deg, #1A1A1A 0%, #444 100%); }
+
+    /* Size guide tooltip */
+    .size-guide-link {
+      font-size: 12px;
+      color: var(--gray-mid);
+      text-decoration: underline;
+      cursor: pointer;
+      margin-left: auto;
+      font-family: var(--font-mono);
+      letter-spacing: 0.06em;
+    }
+    .size-guide-link:hover { color: var(--white); }
+
+    /* Tech badge strip */
+    .tech-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    /* Related products */
+    .related-section {
+      background: var(--dark-2);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 80px 0;
+      margin-top: 80px;
+    }
+
+    /* Sticky add to cart (mobile) */
+    .sticky-atc {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--dark-2);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 16px 24px;
+      z-index: 500;
+      align-items: center;
+      gap: 12px;
+      backdrop-filter: blur(16px);
+    }
+    @media (max-width: 768px) { .sticky-atc { display: flex; } }
+
+    /* Zoom overlay */
+    .zoom-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 5000;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+    .zoom-overlay.open { display: flex; }
+    .zoom-overlay-img {
+      width: 80vw; height: 80vh;
+      border-radius: var(--r-xl);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 200px;
+    }
+    .zoom-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: white;
+      font-size: 24px;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="page-loader"><div class="page-loader-logo">[InRL]</div></div>
+
+<!-- NAVIGATION -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner container">
+    <a href="index.html" class="nav-logo" aria-label="InRL home">[InRL]</a>
+
+    <ul class="nav-links" role="list">
+      <li class="nav-item">
+        <a href="shop.html" class="nav-link">
+          Shop
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="nav-dropdown" role="menu">
+          <a href="shop.html?cat=tops" role="menuitem"><span class="dd-icon">👕</span> Tops</a>
+          <a href="shop.html?cat=accessories" role="menuitem"><span class="dd-icon">🎩</span> Accessories</a>
+          <a href="shop.html?cat=limited" role="menuitem"><span class="dd-icon">⚡</span> Limited Drops</a>
+          <a href="shop.html?cat=bundles" role="menuitem"><span class="dd-icon">📦</span> Bundles</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">Business
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="nav-dropdown" role="menu">
+          <a href="#" role="menuitem"><span class="dd-icon">🏢</span> Enterprise</a>
+          <a href="#" role="menuitem"><span class="dd-icon">🤝</span> Partnerships</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="index.html#story" class="nav-link">Origin</a></li>
+      <li class="nav-item"><a href="#" class="nav-link">Press</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="nav-icon-btn" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <a href="cart.html" class="nav-icon-btn" aria-label="Shopping cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge" style="display:none">0</span>
+      </a>
+      <a href="account.html" class="nav-icon-btn" aria-label="My Studio">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle mobile menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <a href="shop.html" class="mobile-nav-link">Shop</a>
+  <a href="#" class="mobile-nav-link">Business</a>
+  <a href="index.html#story" class="mobile-nav-link">Origin</a>
+  <a href="#" class="mobile-nav-link">Press</a>
+</nav>
+
+<!-- ZOOM OVERLAY -->
+<div class="zoom-overlay" id="zoomOverlay" role="dialog" aria-label="Zoomed product image">
+  <button class="zoom-close" id="zoomClose" aria-label="Close zoom">✕</button>
+  <div class="zoom-overlay-img gallery-v1" id="zoomImg">👕</div>
+</div>
+
+<!-- PRODUCT DETAIL -->
+<main class="product-detail" id="main-content">
+  <div class="container">
+    <div class="product-detail-grid">
+
+      <!-- ── LEFT: GALLERY ── -->
+      <div class="product-gallery" role="region" aria-label="Product images">
+
+        <div class="gallery-main gallery-v1" id="galleryMain" tabindex="0" role="button" aria-label="Click to zoom product image">
+          <div class="gallery-main-img" id="galleryMainImg">
+            <svg viewBox="0 0 200 220" width="200" fill="none" style="opacity:0.9;">
+              <path d="M40 60 L10 90 L35 100 L35 200 L165 200 L165 100 L190 90 L160 60 Q145 50 130 48 Q115 54 100 54 Q85 54 70 48 Q55 50 40 60Z" fill="#EFEFEF" stroke="#CCC" stroke-width="1"/>
+              <path d="M70 48 Q85 62 100 62 Q115 62 130 48" fill="none" stroke="#CCC" stroke-width="1.5"/>
+              <g transform="translate(100,135)">
+                <circle r="40" fill="none" stroke="#00AAFF" stroke-width="2" opacity="0.5"/>
+                <circle r="30" fill="none" stroke="#00FF57" stroke-width="2" opacity="0.6"/>
+                <circle r="20" fill="none" stroke="#00AAFF" stroke-width="2" opacity="0.7"/>
+                <circle r="10" fill="none" stroke="#00FF57" stroke-width="2.5" opacity="0.9"/>
+                <circle r="4" fill="#00FF57"/>
+              </g>
+              <rect x="82" y="175" width="36" height="18" rx="4" fill="#1A1A1A" opacity="0.85"/>
+              <text x="100" y="188" text-anchor="middle" font-family="monospace" font-size="7" fill="#00FF57">[NFC]</text>
+              <text x="100" y="108" text-anchor="middle" font-family="monospace" font-size="9" fill="#555" letter-spacing="1">[InRL]</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Thumbnails -->
+        <div class="gallery-thumbs" role="list" aria-label="Product image thumbnails">
+          <div class="gallery-thumb active gallery-v1" data-idx="0" role="listitem" tabindex="0" aria-label="View 1: Front" aria-pressed="true">
+            <span style="font-size:32px; color:rgba(255,255,255,0.15);">👕</span>
+          </div>
+          <div class="gallery-thumb gallery-v2" data-idx="1" role="listitem" tabindex="0" aria-label="View 2: Back" aria-pressed="false">
+            <span style="font-size:32px; color:rgba(255,255,255,0.15);">👕</span>
+          </div>
+          <div class="gallery-thumb gallery-v3" data-idx="2" role="listitem" tabindex="0" aria-label="View 3: Detail" aria-pressed="false">
+            <span style="font-size:28px; color:rgba(0,0,0,0.2);">🔍</span>
+          </div>
+          <div class="gallery-thumb gallery-v4" data-idx="3" role="listitem" tabindex="0" aria-label="View 4: NFC Chip" aria-pressed="false">
+            <span style="font-size:28px; color:rgba(255,255,255,0.15);">📡</span>
+          </div>
+        </div>
+
+      </div><!-- /gallery -->
+
+      <!-- ── RIGHT: PRODUCT INFO ── -->
+      <div class="product-info" role="region" aria-label="Product details">
+
+        <!-- Breadcrumb -->
+        <nav class="product-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span>/</span>
+          <a href="shop.html">Shop</a><span>/</span>
+          <a href="shop.html?cat=tops">Tops</a><span>/</span>
+          <span aria-current="page">NFC Fingerprint Tee</span>
+        </nav>
+
+        <!-- Tech tags -->
+        <div class="tech-badges">
+          <span class="nfc-badge">NFC Enabled</span>
+          <span class="tag tag-green">In Stock</span>
+          <span class="tag tag-blue">Spring 2026</span>
+        </div>
+
+        <!-- Name -->
+        <h1 class="product-info-name">NFC FINGERPRINT TEE</h1>
+
+        <!-- Stars & reviews -->
+        <div class="product-info-stars">
+          <span class="stars" aria-label="4.8 out of 5 stars">★★★★★</span>
+          <span class="review-count">(128 reviews)</span>
+          <a href="#reviews" style="color:var(--blue); font-size:13px; margin-left:8px;">See all →</a>
+        </div>
+
+        <!-- Price -->
+        <div class="product-info-price">
+          $89
+          <span class="original">$109</span>
+          <span class="sale-pct">−18%</span>
+        </div>
+
+        <p style="color:var(--gray-light); font-size:15px; line-height:1.7; margin-bottom:24px;">
+          The t-shirt that connects your digital life to the real world. Every piece features an embedded NFC chip — tap any smartphone to instantly share your profile, portfolio, socials, or anything you choose.
+        </p>
+
+        <div class="product-divider"></div>
+
+        <!-- Color selection -->
+        <div>
+          <div class="variant-label" style="display:flex; align-items:center;">
+            Color: <span id="colorLabel" style="color:var(--white); margin-left:6px;">Cobalt Blue</span>
+          </div>
+          <div class="color-grid" role="group" aria-label="Select color">
+            <button class="color-btn active" style="background:#0099FF;" title="Cobalt Blue" data-color="Cobalt Blue" aria-pressed="true" aria-label="Cobalt Blue"></button>
+            <button class="color-btn" style="background:#1A1A1A;" title="Midnight Black" data-color="Midnight Black" aria-pressed="false" aria-label="Midnight Black"></button>
+            <button class="color-btn" style="background:#00DD44;" title="Signal Green" data-color="Signal Green" aria-pressed="false" aria-label="Signal Green"></button>
+            <button class="color-btn" style="background:#FFE500;" title="Voltage Yellow" data-color="Voltage Yellow" aria-pressed="false" aria-label="Voltage Yellow"></button>
+          </div>
+        </div>
+
+        <!-- Size selection -->
+        <div>
+          <div class="variant-label" style="display:flex; align-items:center; justify-content:space-between;">
+            <span>Size: <span id="sizeLabel" class="selected-size" style="color:var(--white);">—</span></span>
+            <span class="size-guide-link" onclick="alert('Size guide: XS=32–34in, S=34–36in, M=36–38in, L=38–40in, XL=40–42in, XXL=42–44in')">Size Guide</span>
+          </div>
+          <div class="size-grid" role="group" aria-label="Select size">
+            <button class="size-btn" data-size="XS" aria-label="Size XS">XS</button>
+            <button class="size-btn" data-size="S"  aria-label="Size S">S</button>
+            <button class="size-btn active" data-size="M" aria-label="Size M" aria-pressed="true">M</button>
+            <button class="size-btn" data-size="L"  aria-label="Size L">L</button>
+            <button class="size-btn" data-size="XL" aria-label="Size XL">XL</button>
+            <button class="size-btn out" data-size="XXL" aria-label="Size XXL — Out of Stock" aria-disabled="true">XXL</button>
+          </div>
+        </div>
+
+        <!-- Quantity -->
+        <div class="qty-row">
+          <div class="variant-label" style="margin-bottom:0;">Qty:</div>
+          <div class="qty-control" role="group" aria-label="Quantity selector">
+            <button class="qty-btn qty-minus" aria-label="Decrease quantity">−</button>
+            <input class="qty-num" type="number" value="1" min="1" max="10" aria-label="Quantity" readonly>
+            <button class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+          <span style="font-size:13px; color:var(--green); font-family:var(--font-mono);">✓ 34 left in stock</span>
+        </div>
+
+        <div class="product-divider"></div>
+
+        <!-- Actions -->
+        <div class="add-cart-row">
+          <button class="btn btn-green add-to-cart-btn"
+            data-product-id="1"
+            data-product-name="NFC Fingerprint Tee"
+            data-product-price="89"
+            data-product-emoji="👕"
+            aria-label="Add NFC Fingerprint Tee to cart">
+            Add to Cart
+          </button>
+          <button class="wishlist-btn" aria-label="Add to wishlist" aria-pressed="false">♡</button>
+        </div>
+
+        <a href="#" class="btn btn-outline" style="width:100%; justify-content:center; margin-bottom:24px;">
+          🔒 Buy Now — Instant Checkout
+        </a>
+
+        <!-- Perks -->
+        <div class="product-perks">
+          <div class="perk">
+            <span class="perk-icon">🚚</span>
+            <span>Free shipping on orders over $150</span>
+          </div>
+          <div class="perk">
+            <span class="perk-icon">↩️</span>
+            <span>Free returns within 30 days</span>
+          </div>
+          <div class="perk">
+            <span class="perk-icon">🔒</span>
+            <span>Secure checkout with 256-bit SSL</span>
+          </div>
+          <div class="perk">
+            <span class="perk-icon">📡</span>
+            <span>NFC profile setup included — takes 2 mins</span>
+          </div>
+        </div>
+
+      </div><!-- /product-info -->
+    </div><!-- /product-detail-grid -->
+
+    <!-- ══════════════════════════════════════
+         PRODUCT TABS (Description / Tech / Reviews)
+         ══════════════════════════════════════ -->
+    <div class="product-tabs" id="tabs">
+      <nav class="tab-nav" role="tablist" aria-label="Product information tabs">
+        <button class="tab-btn active" data-tab="description" role="tab" aria-selected="true">Description</button>
+        <button class="tab-btn" data-tab="tech" role="tab" aria-selected="false">Tech Specs</button>
+        <button class="tab-btn" data-tab="care" role="tab" aria-selected="false">Care Guide</button>
+        <button class="tab-btn" id="reviews-tab" data-tab="reviews" role="tab" aria-selected="false">Reviews (128)</button>
+      </nav>
+
+      <!-- Description -->
+      <div class="tab-panel active" data-tab="description" role="tabpanel">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start;">
+          <div>
+            <p>The NFC Fingerprint Tee is InRL's flagship garment — a premium 100% organic cotton t-shirt engineered to bridge your digital identity with the real world. Every piece ships with a unique NFC chip already embedded in the lower hem, pre-paired to your exclusive InRL profile link.</p>
+            <p style="margin-top:16px;">The fingerprint motif printed on the chest is more than aesthetic — it represents the uniqueness of your digital ID. No two InRL profiles are the same, and now, no two taps deliver the same experience.</p>
+            <ul style="margin-top:16px; display:flex; flex-direction:column; gap:10px;">
+              <li style="display:flex; gap:10px; font-size:14px; color:var(--gray-light);"><span style="color:var(--green);">✓</span> Pre-embedded NFC chip (NTAG215, 540 bytes)</li>
+              <li style="display:flex; gap:10px; font-size:14px; color:var(--gray-light);"><span style="color:var(--green);">✓</span> Tap-to-share digital profile — works with any iPhone or Android</li>
+              <li style="display:flex; gap:10px; font-size:14px; color:var(--gray-light);"><span style="color:var(--green);">✓</span> Wash-safe — chip survives 100+ wash cycles</li>
+              <li style="display:flex; gap:10px; font-size:14px; color:var(--gray-light);"><span style="color:var(--green);">✓</span> Update your linked profile anytime, no new shirt needed</li>
+              <li style="display:flex; gap:10px; font-size:14px; color:var(--gray-light);"><span style="color:var(--green);">✓</span> 100% organic cotton — sustainable and GOTS certified</li>
+            </ul>
+          </div>
+          <div style="background:var(--dark-2); border-radius:var(--r-xl); padding:32px; border:1px solid rgba(255,255,255,0.06);">
+            <div style="font-family:var(--font-display); font-size:28px; color:var(--green); margin-bottom:8px;">HOW TO SET UP</div>
+            <ol style="display:flex; flex-direction:column; gap:16px; counter-reset:steps;">
+              <li style="display:flex; gap:16px; align-items:flex-start; font-size:14px; color:var(--gray-light);">
+                <span style="background:var(--green); color:var(--black); width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0; font-size:13px;">1</span>
+                Scan the QR code inside your package to claim your profile
+              </li>
+              <li style="display:flex; gap:16px; align-items:flex-start; font-size:14px; color:var(--gray-light);">
+                <span style="background:var(--green); color:var(--black); width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0; font-size:13px;">2</span>
+                Add your socials, portfolio links, or custom URL
+              </li>
+              <li style="display:flex; gap:16px; align-items:flex-start; font-size:14px; color:var(--gray-light);">
+                <span style="background:var(--green); color:var(--black); width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0; font-size:13px;">3</span>
+                Wear your shirt and let others tap to discover you
+              </li>
+              <li style="display:flex; gap:16px; align-items:flex-start; font-size:14px; color:var(--gray-light);">
+                <span style="background:var(--green); color:var(--black); width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0; font-size:13px;">4</span>
+                Update your profile at any time — no replacing the shirt
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Specs -->
+      <div class="tab-panel" data-tab="tech" role="tabpanel">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px;">
+          <div>
+            <h3 class="heading-md" style="margin-bottom:24px; color:var(--green);">NFC Technology</h3>
+            <table class="specs-table">
+              <tr><td>Chip Type</td><td>NTAG215</td></tr>
+              <tr><td>Memory</td><td>540 bytes (504 usable)</td></tr>
+              <tr><td>Frequency</td><td>13.56 MHz</td></tr>
+              <tr><td>Read Range</td><td>Up to 5cm</td></tr>
+              <tr><td>Rewrite Limit</td><td>100,000 cycles</td></tr>
+              <tr><td>Compatibility</td><td>iPhone 7+, Android 4.4+</td></tr>
+              <tr><td>Wash Durability</td><td>100+ machine washes</td></tr>
+              <tr><td>Placement</td><td>Lower front hem, interior sewn</td></tr>
+            </table>
+          </div>
+          <div>
+            <h3 class="heading-md" style="margin-bottom:24px; color:var(--blue);">Garment Details</h3>
+            <table class="specs-table">
+              <tr><td>Material</td><td>100% Organic Cotton</td></tr>
+              <tr><td>GSM Weight</td><td>220 GSM</td></tr>
+              <tr><td>Fit</td><td>Relaxed unisex fit</td></tr>
+              <tr><td>Neck</td><td>Ribbed crew neck</td></tr>
+              <tr><td>Print Method</td><td>Screen print + embroidery</td></tr>
+              <tr><td>Certification</td><td>GOTS, OEKO-TEX Standard 100</td></tr>
+              <tr><td>Manufactured</td><td>Portugal</td></tr>
+              <tr><td>Country of Origin</td><td>EU</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Care Guide -->
+      <div class="tab-panel" data-tab="care" role="tabpanel">
+        <div style="max-width:600px;">
+          <p>The NFC chip is designed to survive regular washing, but a few care tips will extend the life of both the garment and the chip:</p>
+          <ul style="display:flex; flex-direction:column; gap:14px; margin-top:24px;">
+            <li style="display:flex; gap:14px; font-size:14px; color:var(--gray-light);">
+              <span style="font-size:20px;">🌡️</span>
+              <span><strong style="color:var(--white);">Wash cold</strong> — Machine wash at 30°C or cold. Hot water above 60°C may affect chip adhesive over time.</span>
+            </li>
+            <li style="display:flex; gap:14px; font-size:14px; color:var(--gray-light);">
+              <span style="font-size:20px;">↩️</span>
+              <span><strong style="color:var(--white);">Turn inside out</strong> — Wash inside out to protect the screen print and extend its vibrancy.</span>
+            </li>
+            <li style="display:flex; gap:14px; font-size:14px; color:var(--gray-light);">
+              <span style="font-size:20px;">🚫</span>
+              <span><strong style="color:var(--white);">No bleach</strong> — Avoid bleach or harsh detergents that degrade organic cotton fibers.</span>
+            </li>
+            <li style="display:flex; gap:14px; font-size:14px; color:var(--gray-light);">
+              <span style="font-size:20px;">☀️</span>
+              <span><strong style="color:var(--white);">Air dry preferred</strong> — Tumble dry on low heat is fine, but air drying preserves fabric and print quality best.</span>
+            </li>
+            <li style="display:flex; gap:14px; font-size:14px; color:var(--gray-light);">
+              <span style="font-size:20px;">🔥</span>
+              <span><strong style="color:var(--white);">Iron away from chip</strong> — If ironing, avoid the lower hem area where the NFC chip is embedded. Medium heat, inside out.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="tab-panel" data-tab="reviews" role="tabpanel" id="reviews">
+        <div class="reviews-summary">
+          <div style="text-align:center; flex-shrink:0;">
+            <div class="review-big-num">4.8</div>
+            <div class="stars" style="font-size:24px;">★★★★★</div>
+            <div style="font-size:12px; color:var(--gray-mid); margin-top:6px; font-family:var(--font-mono);">128 Reviews</div>
+          </div>
+          <div class="review-bars">
+            <div class="review-bar-row">
+              <span style="width:12px;">5</span>
+              <div class="review-bar-track"><div class="review-bar-fill" style="width:75%;"></div></div>
+              <span style="color:var(--gray-mid);">96</span>
+            </div>
+            <div class="review-bar-row">
+              <span style="width:12px;">4</span>
+              <div class="review-bar-track"><div class="review-bar-fill" style="width:18%;"></div></div>
+              <span style="color:var(--gray-mid);">23</span>
+            </div>
+            <div class="review-bar-row">
+              <span style="width:12px;">3</span>
+              <div class="review-bar-track"><div class="review-bar-fill" style="width:5%;"></div></div>
+              <span style="color:var(--gray-mid);">6</span>
+            </div>
+            <div class="review-bar-row">
+              <span style="width:12px;">2</span>
+              <div class="review-bar-track"><div class="review-bar-fill" style="width:2%;"></div></div>
+              <span style="color:var(--gray-mid);">2</span>
+            </div>
+            <div class="review-bar-row">
+              <span style="width:12px;">1</span>
+              <div class="review-bar-track"><div class="review-bar-fill" style="width:1%;"></div></div>
+              <span style="color:var(--gray-mid);">1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-card-header">
+            <div>
+              <div class="reviewer-name">Jordan M. <span style="background:rgba(0,255,87,0.1); color:var(--green); font-size:10px; font-family:var(--font-mono); padding:3px 8px; border-radius:4px; margin-left:8px;">Verified Buyer</span></div>
+              <div class="stars" style="font-size:14px; margin-top:4px;">★★★★★</div>
+            </div>
+            <div class="review-date">Feb 28, 2026</div>
+          </div>
+          <div class="review-text">This thing is literally the future. I wore it to a networking event and people were tapping my shirt all night to get my portfolio link. Saved me from handing out 50 business cards. Quality is premium — thick cotton, great print. 10/10.</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-card-header">
+            <div>
+              <div class="reviewer-name">Alex K.</div>
+              <div class="stars" style="font-size:14px; margin-top:4px;">★★★★★</div>
+            </div>
+            <div class="review-date">Feb 14, 2026</div>
+          </div>
+          <div class="review-text">Bought this as a gift for my brother who's a freelance designer. He said it was the coolest gift he's ever received. The setup took literally 2 minutes. Washed it twice now and the chip still works perfectly.</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-card-header">
+            <div>
+              <div class="reviewer-name">Sam T.</div>
+              <div class="stars" style="font-size:14px; margin-top:4px;">★★★★☆</div>
+            </div>
+            <div class="review-date">Jan 31, 2026</div>
+          </div>
+          <div class="review-text">Great shirt overall. Print quality is excellent and the NFC works with my iPhone 14 without any issues. Knocked one star because I wish there were more color options. The cobalt blue is clean though. Would totally buy again.</div>
+        </div>
+
+        <button class="btn btn-ghost" style="margin-top:8px;">Load More Reviews</button>
+      </div>
+
+    </div><!-- /product-tabs -->
+
+  </div><!-- /container -->
+</main>
+
+<!-- RELATED PRODUCTS -->
+<section class="related-section" aria-labelledby="related-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">You might also like</p>
+        <h2 class="display-md" id="related-heading">RELATED DROPS</h2>
+      </div>
+      <a href="shop.html" class="btn btn-outline">View All →</a>
+    </div>
+
+    <div class="products-grid">
+      <article class="product-card" data-href="product.html?id=2" data-cat="tops">
+        <div class="product-card-header">
+          <span class="product-card-name">Digital Ghost Hoodie</span>
+          <span class="badge badge-hot">HOT</span>
+        </div>
+        <div class="product-card-img" style="background:linear-gradient(135deg,#1A1A1A,#333);">
+          <div class="product-img-bg" style="font-size:88px;">🧥</div>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-card-price-box">$ 149</div>
+          <button class="product-card-buy-btn quick-add-btn"
+            data-id="2" data-name="Digital Ghost Hoodie" data-price="149" data-emoji="🧥">BUY NOW ↗</button>
+        </div>
+      </article>
+
+      <article class="product-card" data-href="product.html?id=5" data-cat="accessories">
+        <div class="product-card-header">
+          <span class="product-card-name">NFC Wristband</span>
+          <span class="badge badge-new">NEW</span>
+        </div>
+        <div class="product-card-img" style="background:linear-gradient(135deg,#111,#2A2A2A);">
+          <div class="product-img-bg" style="font-size:88px;">⌚</div>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-card-price-box">$ 39</div>
+          <button class="product-card-buy-btn quick-add-btn"
+            data-id="5" data-name="NFC Wristband" data-price="39" data-emoji="⌚">BUY NOW ↗</button>
+        </div>
+      </article>
+
+      <article class="product-card" data-href="product.html?id=8" data-cat="bundles">
+        <div class="product-card-header">
+          <span class="product-card-name">Starter Kit Bundle</span>
+          <span class="badge" style="background:#FFE500;color:#000;">BUNDLE</span>
+        </div>
+        <div class="product-card-img" style="background:linear-gradient(135deg,#FF3366,#990033);">
+          <div class="product-img-bg" style="font-size:88px;">📦</div>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-card-price-box">$ 199</div>
+          <button class="product-card-buy-btn quick-add-btn"
+            data-id="8" data-name="Starter Kit Bundle" data-price="199" data-emoji="📦">BUY NOW ↗</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY ATC (mobile) -->
+<div class="sticky-atc" aria-label="Quick add to cart">
+  <div style="flex:1;">
+    <div style="font-size:14px; font-weight:700;">NFC Fingerprint Tee</div>
+    <div style="font-size:13px; color:var(--gray-mid);">$89</div>
+  </div>
+  <button class="btn btn-green"
+    data-product-id="1" data-product-name="NFC Fingerprint Tee" data-product-price="89" data-product-emoji="👕"
+    onclick="Cart.addItem({id:'1',name:'NFC Fingerprint Tee',price:89,size:'M',color:'Cobalt Blue',qty:1,emoji:'👕'}); showToast('Added to cart — NFC Fingerprint Tee');">
+    Add to Cart
+  </button>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="font-size:28px;">[InRL]</a>
+        <p>Bringing digital identity to the real world through NFC-enabled streetwear. Wear your story.</p>
+        <div class="footer-socials" role="list">
+          <a href="#" class="social-link" role="listitem" aria-label="Instagram">IG</a>
+          <a href="#" class="social-link" role="listitem" aria-label="Twitter/X">𝕏</a>
+          <a href="#" class="social-link" role="listitem" aria-label="TikTok">TK</a>
+          <a href="#" class="social-link" role="listitem" aria-label="Discord">DC</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html?cat=tops">Tops</a></li>
+          <li><a href="shop.html?cat=accessories">Accessories</a></li>
+          <li><a href="shop.html?cat=limited">Limited Drops</a></li>
+          <li><a href="shop.html?cat=bundles">Bundles</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#story">Our Story</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">NFC Setup</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 InRL. All rights reserved.</p>
+      <nav class="footer-legal" aria-label="Legal links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  // Gallery zoom
+  const galleryMain  = document.getElementById('galleryMain');
+  const zoomOverlay  = document.getElementById('zoomOverlay');
+  const zoomImg      = document.getElementById('zoomImg');
+  const zoomClose    = document.getElementById('zoomClose');
+
+  if (galleryMain) {
+    galleryMain.addEventListener('click', () => {
+      zoomImg.className = 'zoom-overlay-img ' + (document.querySelector('.gallery-main').className.split(' ').find(c => c.startsWith('gallery-v')) || 'gallery-v1');
+      zoomOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  }
+
+  zoomOverlay?.addEventListener('click', closeZoom);
+  zoomClose?.addEventListener('click', closeZoom);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeZoom(); });
+
+  function closeZoom() {
+    zoomOverlay?.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Gallery thumbnails with color change on main
+  const galleries = ['gallery-v1','gallery-v2','gallery-v3','gallery-v4'];
+  document.querySelectorAll('.gallery-thumb').forEach((thumb, i) => {
+    thumb.addEventListener('click', () => {
+      document.querySelectorAll('.gallery-thumb').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-pressed','false'); });
+      thumb.classList.add('active');
+      thumb.setAttribute('aria-pressed','true');
+      const main = document.querySelector('.gallery-main');
+      if (main) {
+        galleries.forEach(g => main.classList.remove(g));
+        main.classList.add(galleries[i] || 'gallery-v1');
+      }
+    });
+  });
+
+  // Color btn updates gallery color
+  document.querySelectorAll('.color-btn').forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      const colorLabel = document.getElementById('colorLabel');
+      if (colorLabel) colorLabel.textContent = btn.dataset.color || btn.title;
+      const main = document.querySelector('.gallery-main');
+      if (main) {
+        galleries.forEach(g => main.classList.remove(g));
+        main.classList.add(galleries[i] || 'gallery-v1');
+      }
+    });
+  });
+
+  // Reviews tab anchor
+  const reviewsLink = document.querySelector('a[href="#reviews"]');
+  reviewsLink?.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelector('[data-tab="reviews"].tab-btn')?.classList.add('active');
+    document.querySelector('.tab-panel[data-tab="reviews"]')?.classList.add('active');
+    document.getElementById('tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+</body>
+</html>
